@@ -2,7 +2,7 @@
 title: "Nik Brunner"
 subtitle: "Personal spec sheet"
 speakTitle: false
-audio: "dfd5242bb3fc"
+audio: "02ecda40e489"
 ---
 
 Hi! I'm Nikolaus Brunner, Nik for short, a senior design engineer in Landshut,

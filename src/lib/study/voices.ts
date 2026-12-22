@@ -24,9 +24,9 @@ export const STUDY_VOICES: StudyVoice[] = [
     label: "Nik",
     voiceId: ElevenLabsVoice.NikV2,
     // The clone drifts toward a British accent: lower similarity lets the tag outweigh
-    // the recorded sample, lower stability lets the delivery follow it
+    // the recorded sample
     deliveryTag: "[strong American accent]",
-    settings: { similarity: 0.4, stability: 0.3 }
+    settings: { similarity: 0.4, stability: 0.5 }
   }
 ];
 

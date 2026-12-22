@@ -5,10 +5,24 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
 
 import { STUDY_VOICES, studyAudioPath } from "../src/lib/study/voices.ts";
-import { audioHash, MODEL_ID, speechText, withAudioHash } from "./study-audio.ts";
+import {
+  audioHash,
+  MODEL_ID,
+  speechText,
+  toChunks,
+  withAudioHash
+} from "./study-audio.ts";
 
-/** Eleven v4's limit for a single request */
-const MAX_CHARACTERS = 10_000;
+/** Characters per request; the voice's accent drifts in runs longer than 800 to 900 */
+const MAX_CHUNK = 800;
+
+/** Seconds of silence between two chunks, by what follows */
+const PAUSE = { section: 2, paragraph: 0.6 };
+
+const SAMPLE_RATE = 44_100;
+
+/** Raw audio between the steps: 16-bit mono samples, which join without gaps */
+const PCM = ["-f", "s16le", "-ar", String(SAMPLE_RATE), "-ac", "1"];
 
 /** Evens out the voice: a compressor narrows its dynamics, then loudnorm sets the overall level */
 const MASTERING = {
@@ -52,42 +66,49 @@ const voices = onlyVoice
 if (voices.length === 0) throw new Error(`No voice "${onlyVoice}" in STUDY_VOICES`);
 
 for (const voice of voices) {
-  // A tag at the start fades after a minute or two; repeating it per paragraph holds the delivery
-  const tagged = voice.deliveryTag
-    ? text
-        .split("\n\n")
-        .map(paragraph => `${voice.deliveryTag} ${paragraph}`)
-        .join("\n\n")
-    : text;
-  if (tagged.length > MAX_CHARACTERS) {
-    throw new Error(
-      `${voice.label}: ${tagged.length} characters exceed the ${MAX_CHARACTERS} a single request takes`
+  // Every section starts its own chunk, so the pause before a heading has a fixed length
+  const chunks = text.split(/\n\n(?=\[long pause\])/).flatMap(section =>
+    toChunks(section, MAX_CHUNK, voice.deliveryTag).map((chunk, index) => ({
+      chunk,
+      pause: index === 0 ? PAUSE.section : PAUSE.paragraph
+    }))
+  );
+  const parts: Buffer[] = [];
+
+  // Each chunk starts fresh: conditioning it on the one before would carry a drift along
+  for (const [index, { chunk, pause }] of chunks.entries()) {
+    console.log(
+      `${voice.label}: chunk ${index + 1}/${chunks.length} (${chunk.length} characters)`
     );
+    const data = await client.textToDialogue.convert({
+      inputs: [{ text: chunk, voiceId: voice.voiceId }],
+      modelId: MODEL_ID,
+      settings: voice.settings
+    });
+    if (index > 0) parts.push(silence(pause));
+    parts.push(decode(Buffer.from(await new Response(data).arrayBuffer())));
   }
 
-  console.log(`${voice.label}: ${tagged.length} characters`);
-
-  const data = await client.textToDialogue.convert({
-    inputs: [{ text: tagged, voiceId: voice.voiceId }],
-    modelId: MODEL_ID,
-    settings: voice.settings
-  });
-
   const outPath = `public${studyAudioPath(slug, voice.id)}`;
-  await writeFile(
-    outPath,
-    master(Buffer.from(await new Response(data).arrayBuffer()))
-  );
+  await writeFile(outPath, master(Buffer.concat(parts)));
   console.log(`Wrote ${outPath}`);
 }
 
 // The hash marks every voice as current, so a single-voice run leaves it alone
 if (!onlyVoice) await writeFile(postPath, withAudioHash(file, audioHash(file)));
 
-function master(mp3: Buffer): Buffer {
-  const result = spawnSync(
-    "ffmpeg",
+function silence(seconds: number): Buffer {
+  return Buffer.alloc(Math.round(seconds * SAMPLE_RATE) * 2);
+}
+
+function decode(mp3: Buffer): Buffer {
+  return ffmpeg(["-i", "pipe:0", ...PCM, "pipe:1"], mp3);
+}
+
+function master(pcm: Buffer): Buffer {
+  return ffmpeg(
     [
+      ...PCM,
       "-i",
       "pipe:0",
       "-af",
@@ -100,8 +121,12 @@ function master(mp3: Buffer): Buffer {
       "mp3",
       "pipe:1"
     ],
-    { input: mp3, maxBuffer: 64 * 1024 * 1024 }
+    pcm
   );
+}
+
+function ffmpeg(args: string[], input: Buffer): Buffer {
+  const result = spawnSync("ffmpeg", args, { input, maxBuffer: 256 * 1024 * 1024 });
   if (result.status !== 0)
     throw new Error(`ffmpeg failed: ${result.stderr.toString()}`);
   return result.stdout;

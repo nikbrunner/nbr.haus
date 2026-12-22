@@ -7,6 +7,12 @@ import { STUDY_VOICES } from "../src/lib/study/voices.ts";
 
 export const MODEL_ID = "eleven_v4";
 
+/** Names the voice misreads, as the IPA that Eleven v4 reads between slashes */
+const PRONUNCIATIONS = {
+  Campudus: "/ˈkampʊdʊs/",
+  ImFusion: "/ɪmˈfjuːʒən/"
+};
+
 const FRONTMATTER_END = /^---$/m;
 const AUDIO_LINE = /^audio: .*\n/m;
 
@@ -27,7 +33,48 @@ export function speechText(file: string): string {
     .replace(/(?<!\n)\n(?!\n)/g, " ")
     .trim();
 
-  return data.speakTitle === false ? body : `${title}\n\n${body}`;
+  const text = data.speakTitle === false ? body : `${title}\n\n${body}`;
+  return Object.entries(PRONUNCIATIONS).reduce(
+    (spoken, [name, ipa]) => spoken.replaceAll(name, ipa),
+    text
+  );
+}
+
+/**
+ * Packs paragraphs into chunks of up to `max` characters, with the tag before every paragraph: one
+ * at the start fades. A heading stays with the paragraph after it, and a paragraph that is too long
+ * splits at sentence ends
+ */
+export function toChunks(text: string, max: number, tag?: string): string[] {
+  const prefix = tag ? `${tag} ` : "";
+  const chunks: string[] = [];
+  let current = "";
+
+  for (const block of text.split(/(?<!^\[long pause\] .*)\n\n/m)) {
+    const tagged = block
+      .split("\n\n")
+      .map(paragraph => prefix + paragraph)
+      .join("\n\n");
+    const pieces =
+      tagged.length <= max
+        ? [tagged]
+        : tagged
+            .split(/(?<=[.!?])\s+(?!\[)/)
+            .map((piece, index) => (index > 0 ? prefix + piece : piece));
+
+    for (const piece of pieces) {
+      const next = current ? `${current}\n\n${piece}` : piece;
+      if (current && next.length > max) {
+        chunks.push(current);
+        current = piece;
+      } else {
+        current = next;
+      }
+    }
+  }
+  if (current) chunks.push(current);
+
+  return chunks;
 }
 
 /** Changes whenever the spoken text, the model or any voice or its settings changes */
