@@ -302,9 +302,6 @@ function HomePage() {
         <SpecSubsection number="05.2" title="Tooling">
           <SpecList>
             <SpecItem label="Terminal">
-              <ExternalLink href="https://ghostty.org">Ghostty</ExternalLink>
-            </SpecItem>
-            <SpecItem label="Workspace">
               <ExternalLink href="https://www.superlogical.com/rex">
                 Rex
               </ExternalLink>
@@ -318,7 +315,7 @@ function HomePage() {
                 <ExternalLink href="https://claude.com/product/claude-code">
                   Claude Code
                 </ExternalLink>
-                <ExternalLink href="https://github.com/mariozechner/pi-coding-agent">
+                <ExternalLink href="https://github.com/earendil-works/pi">
                   Pi
                 </ExternalLink>
               </InlineList>
@@ -336,17 +333,14 @@ function HomePage() {
             </SpecItem>
             <SpecItem label="Popups">
               <InlineList>
-                <ExternalLink href="https://github.com/jesseduffield/lazydocker">
-                  lazydocker
-                </ExternalLink>
                 <ExternalLink href="https://github.com/nikbrunner/lazyjira">
                   lazyjira
                 </ExternalLink>
-                <ExternalLink href="https://github.com/nikbrunner/bm">
-                  bm
+                <ExternalLink href="https://github.com/nikbrunner/lager">
+                  lager
                 </ExternalLink>
-                <ExternalLink href="https://black-atom.industries/">
-                  Livery
+                <ExternalLink href="https://github.com/rcieri/glab-tui">
+                  glab-tui
                 </ExternalLink>
               </InlineList>
             </SpecItem>

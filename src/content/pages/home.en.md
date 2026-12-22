@@ -2,7 +2,7 @@
 title: "Nik Brunner"
 subtitle: "Personal spec sheet"
 speakTitle: false
-audio: "7b97861b3ee6"
+audio: "dfd5242bb3fc"
 ---
 
 Hi! I'm Nikolaus Brunner, Nik for short, a senior design engineer in Landshut,
@@ -89,7 +89,7 @@ libraries. I stay the reviewer. Agents propose, and I read every diff.
 
 I think juniors should still learn to code without LLMs first, the way I did.
 
-My terminal is Ghostty. Inside it I work in Rex, with agents, shells and tools
-side by side. I edit in Neovim and work with Claude Code and Pi. I read diffs
-with iter, my own Neovim plugin, and handle git in LazyGit. All of that setup
-lives in my dots repository, agent skills included.
+My terminal is Rex, with agents, shells and tools side by side. I edit in Neovim
+and work with Claude Code and Pi. I read diffs with iter, my own Neovim plugin,
+and handle git in LazyGit. All of that setup lives in my dots repository, agent
+skills included.
