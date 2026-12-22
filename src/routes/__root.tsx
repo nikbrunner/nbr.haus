@@ -86,7 +86,7 @@ export const Route = createRootRoute({
     links: [
       {
         rel: "preload",
-        href: "/fonts/TX-02/woff2/TX-02-Condensed-400.woff2",
+        href: "/fonts/DotMatrix/woff2/DotMatrixMono-Regular.woff2",
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous"

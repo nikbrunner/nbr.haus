@@ -6,7 +6,7 @@ CSS approach and conventions used in this project.
 
 - **Regular CSS** with BEM naming
 - **CSS custom properties** for tokens and theming, defined on `body` in `src/styles/global.css`
-- **TX-02** Condensed for everything, self-hosted as Latin-subset WOFF2 in `public/fonts/TX-02/woff2/`
+- **DotMatrix Mono** for everything, self-hosted as Latin-subset WOFF2 in `public/fonts/DotMatrix/woff2/`, under the SIL Open Font License (`OFL.txt` beside it)
 - **No CSS-in-JS** - styles are in co-located `.css` files
 
 ## File Structure
@@ -41,9 +41,9 @@ A typewriter document: one size and one line unit carry nearly everything. Hiera
 - `--font-size-base` 16px (15px on phones, 10pt in print), `--line` 24px (15pt in print)
 - `--line-half`, `--line-quarter`, `--line-double` for vertical distances; every distance is a whole line or adds up to one
 - `--tab` (2ch) and `--label-width` (14ch, 12ch on phones) for horizontal tab stops; `--measure` 80ch for prose
-- Weights `--font-weight-regular` 400, `--font-weight-semibold` 600, `--font-weight-bold` 700, plus 400 italic
+- Weights `--font-weight-regular` 400, `--font-weight-semibold` 600, `--font-weight-bold` 700, plus 400 italic; the Bold file serves both 600 and 700
 - `--tracking-body` 0.02em on everything, `--tracking-caps` 0.06em on uppercase heads and labels
-- Figures are tabular, and `ss01` gives TX-02's slashed zero
+- Figures are tabular, and the zero is dotted
 
 Section heads are bold caps on a 4px double rule; sub-heads are semibold caps on a 1px rule. Their padding and margin are quarter-line values that add up to one line below the head.
 

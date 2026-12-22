@@ -89,7 +89,7 @@ body {
   --color-fg-on-accent: var(--color-bg-main);
 
   /* Type */
-  --font-family: "TX-02", ui-monospace, monospace;
+  --font-family: "DotMatrix Mono", ui-monospace, monospace;
   --font-size-base: 1rem;
   --font-size-small: calc(var(--font-size-base) * 0.875);
   --font-size-title: calc(var(--font-size-base) * 1.25);
@@ -132,7 +132,6 @@ body {
   line-height: var(--line);
   letter-spacing: var(--tracking-body);
   font-variant-numeric: tabular-nums;
-  font-feature-settings: "ss01";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

@@ -1,32 +1,24 @@
-/* TX-02 Condensed, subset to Latin. Only the faces the type system uses */
+/* DotMatrix Mono, subset to Latin. Bold carries semibold too */
 @font-face {
-  font-family: "TX-02";
-  src: url("/fonts/TX-02/woff2/TX-02-Condensed-400.woff2") format("woff2");
+  font-family: "DotMatrix Mono";
+  src: url("/fonts/DotMatrix/woff2/DotMatrixMono-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "TX-02";
-  src: url("/fonts/TX-02/woff2/TX-02-Condensed-400-italic.woff2") format("woff2");
+  font-family: "DotMatrix Mono";
+  src: url("/fonts/DotMatrix/woff2/DotMatrixMono-Italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "TX-02";
-  src: url("/fonts/TX-02/woff2/TX-02-Condensed-600.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "TX-02";
-  src: url("/fonts/TX-02/woff2/TX-02-Condensed-700.woff2") format("woff2");
-  font-weight: 700;
+  font-family: "DotMatrix Mono";
+  src: url("/fonts/DotMatrix/woff2/DotMatrixMono-Bold.woff2") format("woff2");
+  font-weight: 600 700;
   font-style: normal;
   font-display: swap;
 }
