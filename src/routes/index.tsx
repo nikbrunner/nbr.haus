@@ -308,12 +308,7 @@ function HomePage() {
               <ExternalLink href="https://www.superlogical.com/rex">
                 Rex
               </ExternalLink>
-              , with agents, shells and tools side by side. I move between sessions
-              with{" "}
-              <ExternalLink href="https://github.com/black-atom-industries/helm">
-                Helm
-              </ExternalLink>
-              , my navigator for it.
+              , with agents, shells and tools side by side
             </SpecItem>
             <SpecItem label="Editor">
               <ExternalLink href="https://neovim.io">Neovim</ExternalLink>
@@ -329,8 +324,10 @@ function HomePage() {
               </InlineList>
             </SpecItem>
             <SpecItem label="Review">
-              <ExternalLink href="https://tuicr.dev">tuicr</ExternalLink>, for
-              reading diffs in the terminal
+              <ExternalLink href="https://github.com/black-atom-industries/iter.nvim">
+                iter.nvim
+              </ExternalLink>
+              , my own Neovim plugin for reading diffs
             </SpecItem>
             <SpecItem label="Git">
               <ExternalLink href="https://github.com/jesseduffield/lazygit">
