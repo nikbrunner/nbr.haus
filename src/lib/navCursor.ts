@@ -61,9 +61,8 @@ export function moveSection(direction: 1 | -1, smooth: boolean) {
   const firstVisible = all.findIndex(
     block => block.getBoundingClientRect().top >= 0
   );
-  const start = current
-    ? all.indexOf(current)
-    : firstVisible - (direction === 1 ? 1 : 0);
+  const viewportStart = direction === 1 ? firstVisible - 1 : firstVisible;
+  const start = current ? all.indexOf(current) : viewportStart;
 
   for (
     let index = start + direction;
@@ -193,18 +192,17 @@ function firstInView(
   all: HTMLElement[],
   direction: 1 | -1
 ): HTMLElement | undefined {
-  const rect = (block: HTMLElement) => block.getBoundingClientRect();
-  const overlapping = (block: HTMLElement) =>
-    rect(block).bottom > 0 && rect(block).top < window.innerHeight;
-
-  const startsInView = (block: HTMLElement) =>
-    rect(block).top >= 0 && rect(block).top < window.innerHeight;
-  const endsInView = (block: HTMLElement) =>
-    rect(block).bottom > 0 && rect(block).bottom <= window.innerHeight;
-
-  if (direction === 1) return all.find(startsInView) ?? all.find(overlapping);
-  const reversed = all.slice().reverse();
-  return reversed.find(endsInView) ?? reversed.find(overlapping);
+  const start = direction === 1 ? 0 : all.length - 1;
+  const height = window.innerHeight;
+  let fallback: HTMLElement | undefined;
+  for (let i = start; i >= 0 && i < all.length; i += direction) {
+    const block = all[i];
+    const { top, bottom } = block.getBoundingClientRect();
+    if (direction === 1 && top >= 0 && top < height) return block;
+    if (direction === -1 && bottom > 0 && bottom <= height) return block;
+    if (bottom > 0 && top < height) fallback ??= block;
+  }
+  return fallback;
 }
 
 /** The selection, unless scrolling (wheel, trackpad) has taken it out of view: then moves start from the viewport, as in Vim */

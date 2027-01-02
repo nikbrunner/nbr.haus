@@ -76,7 +76,7 @@ export function useSiteHotkeys() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  const prefixes: Record<Prefix, PrefixMap> = {
+  const prefixes = {
     C: {
       title: "Colors",
       next: [
@@ -112,7 +112,18 @@ export function useSiteHotkeys() {
         { key: "Z", label: "Center selected block", run: centerSelected }
       ]
     }
-  };
+  } satisfies Record<Prefix, PrefixMap>;
+
+  // Before a block is selected, arrow keys scroll the page as usual
+  useHotkeys(
+    [
+      { hotkey: "ArrowDown", callback: event => moveBlock(1, !event.repeat) },
+      { hotkey: "ArrowUp", callback: event => moveBlock(-1, !event.repeat) },
+      { hotkey: "ArrowLeft", callback: () => moveItem(-1) },
+      { hotkey: "ArrowRight", callback: () => moveItem(1) }
+    ],
+    { enabled: () => getSelectedBlock() !== null, ignoreInputs: true }
+  );
 
   useHotkeys(
     [
@@ -132,17 +143,6 @@ export function useSiteHotkeys() {
       },
       { hotkey: "H", callback: () => moveItem(-1) },
       { hotkey: "L", callback: () => moveItem(1) },
-      ...(["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"] as const).map(
-        hotkey => ({
-          hotkey,
-          callback: (event: KeyboardEvent) =>
-            hotkey === "ArrowDown" || hotkey === "ArrowUp"
-              ? moveBlock(hotkey === "ArrowDown" ? 1 : -1, !event.repeat)
-              : moveItem(hotkey === "ArrowRight" ? 1 : -1),
-          // Before a block is selected, arrow keys scroll the page as usual
-          options: { enabled: () => getSelectedBlock() !== null }
-        })
-      ),
       {
         hotkey: "Enter",
         callback: () => activateBlock(),
@@ -233,11 +233,13 @@ export function useSiteHotkeys() {
     }
   ];
 
-  const groups =
-    open === null ? null : open === "all" ? overview : [prefixGroup(open)];
+  function visibleGroups() {
+    if (open === null) return null;
+    return open === "all" ? overview : [prefixGroup(open)];
+  }
 
   return {
-    groups,
+    groups: visibleGroups(),
     toggleOverview: () => setOpen(current => (current === "all" ? null : "all"))
   };
 }
