@@ -10,6 +10,8 @@ pre-commit:
         - "src/routes/index.tsx"
         - "src/config.ts"
       run: node scripts/check-home-prose.ts
+    - name: check
+      run: npm run check
 
 pre-push:
   jobs:

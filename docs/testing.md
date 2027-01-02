@@ -65,8 +65,7 @@ Storybook config lives in `src/storybook/`, with the accessibility, docs, and Vi
 
 ## Quality Checks
 
-```bash
-npm run check
-```
+Lefthook runs `npm run check` before each commit. It checks the whole working tree, so unstaged changes can block a commit.
 
-Runs oxfmt, ESLint, TypeScript, a check for components that only their own story imports (`scripts/check-story-only.ts`; knip counts stories as entry points and misses these), and knip (unused files, exports, dependencies).
+The command runs oxfmt, ESLint, TypeScript and Knip. Knip finds unused files, exports and dependencies.
+It counts stories as entry points, so `scripts/check-story-only.ts` checks for components that only their own story imports.
