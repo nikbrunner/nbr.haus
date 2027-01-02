@@ -1,9 +1,12 @@
+---
 version: 2
 updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "monthly"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     commit-message:
       prefix: "chore(deps)"
@@ -12,7 +15,9 @@ updates:
     ignore:
       # Only track major bumps — minor/patch handled via npm update
       - dependency-name: "*"
-        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
       # ESLint 10 blocked: eslint-plugin-react peer caps at ^9.7.
       - dependency-name: "eslint"
         versions: [">=10"]
