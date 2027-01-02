@@ -53,15 +53,11 @@
       "WebFetch(domain:www.answeroverflow.com)",
       "WebFetch(domain:www.npmjs.com)",
       "WebSearch",
-      "mcp__ESLint__lint-files",
       "mcp__chrome-devtools__*",
       "mcp__exa__*"
     ],
     "deny": [],
     "ask": []
   },
-  "enableAllProjectMcpServers": true,
-  "enabledMcpjsonServers": [
-    "ESLint"
-  ]
+  "enableAllProjectMcpServers": true
 }
