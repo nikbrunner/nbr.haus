@@ -224,23 +224,21 @@ function columnRank(block: HTMLElement) {
 
 /** Blocks in visual reading order: top to bottom, then left to right */
 function blocks(): HTMLElement[] {
-  return (
-    [...document.querySelectorAll<HTMLElement>(BLOCK_SELECTOR)]
-      // The floating media player is not part of the page's reading order
-      .filter(block => isRendered(block) && !block.closest(".MediaPlayer"))
-      .map(block => ({
-        block,
-        rank: columnRank(block),
-        rect: block.getBoundingClientRect()
-      }))
-      .sort(
-        (a, b) =>
-          a.rank - b.rank ||
-          Math.round(a.rect.top - b.rect.top) ||
-          a.rect.left - b.rect.left
-      )
-      .map(({ block }) => block)
-  );
+  return [...document.querySelectorAll<HTMLElement>(BLOCK_SELECTOR)]
+    // The floating media player is not part of the page's reading order
+    .filter(block => isRendered(block) && !block.closest(".MediaPlayer"))
+    .map(block => ({
+      block,
+      rank: columnRank(block),
+      rect: block.getBoundingClientRect()
+    }))
+    .sort(
+      (a, b) =>
+        a.rank - b.rank ||
+        Math.round(a.rect.top - b.rect.top) ||
+        a.rect.left - b.rect.left
+    )
+    .map(({ block }) => block);
 }
 
 function items(block: HTMLElement): HTMLElement[] {

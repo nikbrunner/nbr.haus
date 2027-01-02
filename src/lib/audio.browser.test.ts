@@ -121,6 +121,15 @@ describe("playing", () => {
     await expect.poll(() => getAudioState().playing).toBe(false);
   });
 
+  it("stays paused when playback is cancelled before the track loads", async () => {
+    loadTrack(study);
+    toggle();
+    toggle();
+
+    await loaded();
+    expect(getAudioState().playing).toBe(false);
+  });
+
   it("switches to another track when it is played", async () => {
     toggleTrack(study);
     await playing();

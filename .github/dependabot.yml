@@ -23,7 +23,7 @@ updates:
         versions: [">=7"]
       # Types follow the Node version in package.json engines.
       - dependency-name: "@types/node"
-        versions: [">=23"]
+        versions: [">=27"]
     groups:
       tanstack:
         patterns:

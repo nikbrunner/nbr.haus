@@ -24,7 +24,7 @@ export default defineConfig({
   ],
   // Its own port, so a running `npm run dev` on 3000 is left alone
   webServer: {
-    command: `vite dev --port ${PORT} --strictPort`,
+    command: `vite dev --port ${PORT} --strictPort --bypass-lock`,
     url: `http://localhost:${PORT}`,
     // The commit log stays off unless a run asks for it (`npm run test:e2e:token`): each page
     // load would otherwise spend GitHub's 60-per-hour limit

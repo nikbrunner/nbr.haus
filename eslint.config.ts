@@ -91,7 +91,10 @@ export default defineConfig([
     files: ["**/*.md"],
     plugins: { markdown },
     language: "markdown/gfm",
-    extends: ["markdown/recommended"]
+    extends: ["markdown/recommended"],
+    rules: {
+      "markdown/table-column-count": "error"
+    }
   },
   {
     // Narrated texts carry ElevenLabs audio tags such as [sarcastic], which read as link labels

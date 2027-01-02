@@ -79,7 +79,7 @@ export function toggleTrack(track: AudioTrack) {
 export function toggle() {
   const audio = getElement();
   if (!state.track) return;
-  if (audio.paused) void audio.play();
+  if (audio.paused) play(audio);
   else audio.pause();
 }
 
@@ -156,6 +156,14 @@ function setSource(
   emit();
 }
 
+function play(audio: HTMLAudioElement) {
+  void audio.play().catch(error => {
+    // Pausing or changing the source can cancel a pending play request.
+    if (error instanceof DOMException && error.name === "AbortError") return;
+    throw error;
+  });
+}
+
 function getElement(): HTMLAudioElement {
   if (element) return element;
 
@@ -175,7 +183,7 @@ function getElement(): HTMLAudioElement {
     pendingStart = null;
     if (start && start.time < audio.duration - 1) audio.currentTime = start.time;
     update({ duration: audio.duration, time: audio.currentTime });
-    if (start?.play) void audio.play();
+    if (start?.play) play(audio);
   });
 
   element = audio;

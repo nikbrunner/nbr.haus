@@ -14,7 +14,5 @@ const page = await browser.newPage({
 
 await page.goto(URL);
 await page.evaluate(() => document.fonts.ready);
-// The dev server mounts the TanStack devtools as unclassed body-level divs
-await page.addStyleTag({ content: "body > div:not([class]) { display: none; }" });
 await page.screenshot({ path: "public/og-image.jpg", type: "jpeg", quality: 90 });
 await browser.close();

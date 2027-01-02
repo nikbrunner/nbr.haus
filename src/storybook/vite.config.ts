@@ -6,10 +6,10 @@ import { defineConfig } from "vite";
 export default defineConfig({
   plugins: [viteReact()],
   base: "/",
-  publicDir: path.resolve(__dirname, "../../public"),
+  publicDir: path.resolve(import.meta.dirname, "../../public"),
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "../")
+      "@": path.resolve(import.meta.dirname, "../")
     }
   }
 });

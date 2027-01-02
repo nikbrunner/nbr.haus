@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 
 import { useHotkeys } from "@tanstack/react-hotkeys";
 import { useNavigate } from "@tanstack/react-router";
@@ -17,7 +17,6 @@ import {
   scrollHalfPage,
   selectEdge,
   selectFirst,
-  subscribeToCursor,
   topSelected
 } from "@/lib/navCursor";
 
@@ -55,11 +54,6 @@ export function useSiteHotkeys() {
   const { colorMode, setColorMode } = useColorMode();
   const [open, setOpen] = useState<Prefix | "all" | null>(null);
   const navigate = useNavigate();
-  const hasCursor = useSyncExternalStore(
-    subscribeToCursor,
-    () => getSelectedBlock() !== null,
-    () => false
-  );
 
   function toggleColorMode() {
     const dark =
@@ -146,7 +140,7 @@ export function useSiteHotkeys() {
               ? moveBlock(hotkey === "ArrowDown" ? 1 : -1, !event.repeat)
               : moveItem(hotkey === "ArrowRight" ? 1 : -1),
           // Before a block is selected, arrow keys scroll the page as usual
-          options: { enabled: hasCursor }
+          options: { enabled: () => getSelectedBlock() !== null }
         })
       ),
       {

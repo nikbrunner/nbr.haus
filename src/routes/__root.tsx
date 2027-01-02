@@ -174,6 +174,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <Grain />
         <TanStackDevtools
           config={{
+            hideInAutomation: true,
             position: "bottom-left"
           }}
           plugins={[
